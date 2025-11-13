@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +28,65 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <nav className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-16">
+              <Link
+                href="/"
+                className="text-3xl font-bold text-[#2563EB] hover:text-[#1E40AF] transition-colors"
+              >
+                Hookway.ai
+              </Link>
+              <div className="flex space-x-8">
+                <Link
+                  href="/"
+                  className="text-[#1F2937] hover:text-[#2563EB] font-medium transition-colors"
+                >
+                  Home
+                </Link>
+                <Link
+                  href="/services"
+                  className="text-[#1F2937] hover:text-[#2563EB] font-medium transition-colors"
+                >
+                  Services
+                </Link>
+                <Link
+                  href="/contact"
+                  className="text-[#1F2937] hover:text-[#2563EB] font-medium transition-colors"
+                >
+                  Contact
+                </Link>
+              </div>
+            </div>
+          </div>
+        </nav>
         {children}
+        <footer className="bg-[#1F2937] text-white py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="flex flex-col items-center sm:items-start">
+                <h3 className="text-xl font-bold mb-2">Hookway.ai</h3>
+                <p className="text-sm text-gray-400">© 2025 All rights reserved</p>
+              </div>
+              <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+                <a
+                  href="mailto:hello@hookway.ai"
+                  className="text-sm hover:text-gray-300 transition-colors"
+                >
+                  hello@hookway.ai
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm hover:text-gray-300 transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
